@@ -1,0 +1,76 @@
+{
+  "n_checks": "41",
+  "verified_cash": "17884.62",
+  "venmo_completed": "2484.62",
+  "zelle_posted": "15400.00",
+  "pending": "7255.60",
+  "cash_if_settles": "25140.22",
+  "billed_total": "26494.49",
+  "llj_credit_total": "16007.00",
+  "llj_open_total": "10487.49",
+  "cash_matched_total": "15884.62",
+  "unallocated": "2000.00",
+  "excess": "0.20",
+  "patio_llj": "4507.00",
+  "patio_bank": "3900.00",
+  "patio_gap": "607.00",
+  "patio_93": "93.00",
+  "door_repair_billed": "4348.16",
+  "repair_open": "348.16",
+  "door_repair_washer_open": "2747.47",
+  "repl_open_before": "7255.40",
+  "repl_open_after": "-0.20",
+  "demand_total": "10002.87",
+  "after_pending": "2747.27",
+  "excl_washer": "347.96",
+  "washer_if_venmo": "399.31",
+  "if_venmo_applied": "747.27",
+  "open_excl_washer_excl_pending": "7603.56",
+  "cash_basis_open": "1354.27",
+  "portal_open_after": "3231.89",
+  "ms50": "7377.70",
+  "ms30": "4426.62",
+  "ms20": "2951.08",
+  "dep_over_50": "122.30",
+  "signed": "14755.40",
+  "quote_nov29": "15532.00",
+  "email_nov30": "13978.80",
+  "signed_vs_nov30": "776.60",
+  "webb": "3311.89",
+  "rest_after_webb": "11443.51",
+  "af": "2746.42",
+  "sh": "2954.14",
+  "above_emp_lo": "2855.40",
+  "below_emp_hi": "5844.60",
+  "above_gh_lo": "6755.40",
+  "sam_max_with_adders": "8200.00",
+  "above_sam_adders": "6555.40",
+  "pos_emp": "32.8",
+  "pos_gh": "28.1"
+}
+INV-9 484.62 0 484.62 484.62 0 0.00 0.00
+INV-12 4507.00 4507.00 0.00 3900.00 0 607.00 607.00
+PH2 0.00 0 0.00 0 0 0.00 0.00
+INV-13 2497.50 2497.50 0.00 2497.50 0 0.00 0.00
+INV-023 1850.66 1502.50 348.16 1502.50 0 348.16 348.16
+INV-018 14755.40 7500.00 7255.40 7500.00 7255.40 7255.40 0.00
+INV-017 2399.31 0 2399.31 0 0 2399.31 2399.31
+
+--- Version 2 (Dec 5, 2026, evening ET) ---
+Inputs added: Ricky's Dec 5 answers (Dec 4 Zelle confirmed; washer: apply most logical assumption; installed media limitation accepted).
+SimplyWise: 6 invoices + 5 estimates (incl. EST-0077) read via Firecrawl renderer, storeInCache=false, maxAge=0; signKeys not used/recorded.
+Gmail re-checked: nothing newer than Dec 5 1:29 pm summary.
+python3 -I calc/reconcile.py <ledger>   -> 37 checks pass; cash 25,140.22; LLJ open 8,088.18; control 1,354.27; payable 347.96
+python3 -I calc/build_report.py         -> 42 sources, 17 findings
+node calc/render.js                     -> 14 pages (7 main + 7 appendix)
+Prior version kept in prior_v1/ and calc/*_v1_prior.*
+
+== Version 3 · Dec 5, 2026 (evening) ==
+Trigger: Ricky's Dec 5 second answers (S43): Zelle CONFIRMED; washer assumption OK; treat installed-boiler media as 100% validating;
+anchor the price call in market data and gather what is needed; push to repo.
+Market research (Firecrawl, read-only): Empire (S33) and Grasshopper (S34) re-read in full; Long Island thread (S44) read in full;
+S45-S53 from dated search excerpts. Reddit/Facebook pages mostly not scrapable; no contractor contacted.
+reconcile.py: MKT dataset (17 rows), like-for-like stats (n=7, median 12000.00, 75th pct 17000.00), rule check; 40 checks pass; payable 347.96 unchanged.
+Outputs: + St_Joseph_LLJ_Boiler_Market_Benchmark_2026-12-05.csv; report 17 pp (7 main + 10 appendix), Appendix G added.
+Determination: within market (moderate-high confidence). Privacy: Gmail links no longer carry the account email (all versions).
+Prior v2 outputs preserved in prior_v2/.

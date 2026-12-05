@@ -1,0 +1,11 @@
+invoice,project,billed,llj_credits_recorded,llj_open_per_portal,verified_cash_matched,pending_cash_applied_if_settles,evidence_open_before_pending,evidence_open_after_pending,supportable_open_after_pending,position_label,sources
+INV-9,Kitchen plumbing,484.62,0.00,484.62,484.62,0.00,0.00,0.00,0.00,VERIFIED PAID - Oct 19 Venmo matches; LLJ to post credit,S14
+INV-12,Patio Phase 1,4507.00,4507.00,0.00,3900.00,0.00,607.00,607.00,0.00,"PAID PER LLJ - $607 receipt tie-out is a records question, not a payable",S15-S16
+PH2,Patio/porch Phase 2,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,PLANNING ONLY - no approved price,S13
+INV-13,Exterior door,2497.50,2497.50,0.00,2497.50,0.00,0.00,0.00,0.00,"PAID PER LLJ ALLOCATION of Nov 27 $4,000",S17-S18
+INV-023,Earlier boiler repair,1850.66,1502.50,348.16,1502.50,0.00,348.16,348.16,348.16,"OPEN PER LLJ - confirm $4,000 split and any reuse/credit",S19-S20
+INV-018,Boiler replacement,14755.40,7500.00,7255.40,7500.00,7255.40,7255.40,0.00,0.00,"PENDING - $0 if $7,255.60 settles and is applied; $0.20 excess held",S21-S22
+INV-017,Washer / enclosure,2399.31,0.00,2399.31,0.00,0.00,2399.31,2399.31,HOLD,NEEDS EVIDENCE - marked paid then deleted; corrected statement required,S23
+UNALLOCATED,Oct 29 Venmo (appliance memo),0.00,0.00,0.00,2000.00,0.00,-2000.00,-2000.00,,,S11
+EXCESS-HELD,Pending Zelle excess over INV-018,0.00,0.00,0.00,0.00,0.20,0.00,-0.20,,,S02
+TOTAL,All projects,26494.49,16007.00,10487.49,17884.62,7255.60,8609.87,1354.27,,,calc

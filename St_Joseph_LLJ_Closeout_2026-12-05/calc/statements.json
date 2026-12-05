@@ -1,0 +1,305 @@
+[
+ {
+  "inv": "INV-9",
+  "doc": "Invoice 9",
+  "project": "Kitchen plumbing",
+  "est": "\u2014",
+  "issued": "2026-10-18",
+  "due": "2026-10-18",
+  "lines": [
+   [
+    "Labor: diagnostic, hot-line flush, faucet install",
+    "300.00"
+   ],
+   [
+    "Materials: pull-down faucet, two 20\" braided supply lines, brass coupling, tape",
+    "184.62"
+   ]
+  ],
+  "sched": [
+   [
+    "Full balance",
+    "2026-10-18",
+    "484.62",
+    "Upcoming"
+   ]
+  ],
+  "src": "S14",
+  "billed": "484.62",
+  "llj_credits": "0",
+  "llj_open": "484.62",
+  "applied": [
+   [
+    "T1",
+    "2026-10-19",
+    "Venmo",
+    "484.62",
+    "VERIFIED"
+   ]
+  ],
+  "cash": "484.62",
+  "cash_open": "0.00",
+  "unmatched_llj_credit": "0",
+  "unposted_cash": "484.62",
+  "payable": "0.00",
+  "position": "PAID - Oct 19 Venmo matches exactly; LLJ to post the credit"
+ },
+ {
+  "inv": "INV-12",
+  "doc": "Invoice 12",
+  "project": "Patio Phase 1",
+  "est": "EST-78f4 (approved 11/4/2026)",
+  "issued": "2026-10-31",
+  "due": "2026-11-12",
+  "lines": [
+   [
+    "Labor: deck demolition, site clearing and patio installation (flat-rate package, 1 LS)",
+    "4507.00"
+   ]
+  ],
+  "sched": [
+   [
+    "Payment 1",
+    "2026-11-05",
+    "2000.00",
+    "Paid"
+   ],
+   [
+    "Payment 2",
+    "2026-11-13",
+    "700.00",
+    "Paid"
+   ],
+   [
+    "Final payment",
+    "2026-12-03",
+    "1807.00",
+    "Paid"
+   ]
+  ],
+  "src": "S15, S16",
+  "billed": "4507.00",
+  "llj_credits": "4507.00",
+  "llj_open": "0.00",
+  "applied": [
+   [
+    "T3",
+    "2026-11-04",
+    "Zelle",
+    "2000.00",
+    "VERIFIED"
+   ],
+   [
+    "T4",
+    "2026-11-13",
+    "Zelle",
+    "1000.00",
+    "VERIFIED"
+   ],
+   [
+    "T5",
+    "2026-11-20",
+    "Zelle",
+    "900.00",
+    "INFERENCE"
+   ]
+  ],
+  "cash": "3900.00",
+  "cash_open": "607.00",
+  "unmatched_llj_credit": "607.00",
+  "unposted_cash": "0",
+  "payable": "0.00",
+  "position": "PAID PER LLJ - $607 of LLJ credit has no identified transfer (records question, not a payable)"
+ },
+ {
+  "inv": "INV-13",
+  "doc": "Invoice 13",
+  "project": "Exterior door",
+  "est": "EST-0075",
+  "issued": "2026-11-24",
+  "due": "2026-11-24",
+  "lines": [
+   [
+    "Flat rate: exterior door replacement and frame repair (1 LS)",
+    "2775.00"
+   ],
+   [
+    "Discount 10%",
+    "-277.50"
+   ]
+  ],
+  "sched": [
+   [
+    "Full balance",
+    "2026-11-25",
+    "2497.50",
+    "Paid"
+   ]
+  ],
+  "src": "S17, S18",
+  "billed": "2497.50",
+  "llj_credits": "2497.50",
+  "llj_open": "0.00",
+  "applied": [
+   [
+    "T6",
+    "2026-11-27",
+    "Zelle",
+    "2497.50",
+    "REPORTED"
+   ]
+  ],
+  "cash": "2497.50",
+  "cash_open": "0.00",
+  "unmatched_llj_credit": "0.00",
+  "unposted_cash": "0.00",
+  "payable": "0.00",
+  "position": "PAID - LLJ allocation of Nov 27 $4,000"
+ },
+ {
+  "inv": "INV-023",
+  "doc": "INV-023",
+  "project": "Earlier boiler repair",
+  "est": "EST-0076",
+  "issued": "2026-11-27",
+  "due": "2026-12-27",
+  "lines": [
+   [
+    "Flat rate: furnace/boiler repair incl. circulator replacement (1 LS)",
+    "1850.66"
+   ]
+  ],
+  "sched": [
+   [
+    "Deposit",
+    "",
+    "1502.50",
+    "Paid"
+   ],
+   [
+    "Final payment",
+    "2026-12-04",
+    "348.16",
+    "Upcoming"
+   ]
+  ],
+  "src": "S19, S20",
+  "billed": "1850.66",
+  "llj_credits": "1502.50",
+  "llj_open": "348.16",
+  "applied": [
+   [
+    "T6",
+    "2026-11-27",
+    "Zelle",
+    "1502.50",
+    "REPORTED"
+   ]
+  ],
+  "cash": "1502.50",
+  "cash_open": "348.16",
+  "unmatched_llj_credit": "0.00",
+  "unposted_cash": "0.00",
+  "payable": "348.16",
+  "position": "OPEN - final $348.16; ask about reuse of Nov 27 parts before paying"
+ },
+ {
+  "inv": "INV-018",
+  "doc": "INV-018",
+  "project": "Boiler replacement",
+  "est": "EST-0078 (EST-0077 base)",
+  "issued": "2026-11-30",
+  "due": "2026-12-04",
+  "lines": [
+   [
+    "Complete boiler replacement, flat rate (1 LS)",
+    "15532.00"
+   ],
+   [
+    "Discount 5%",
+    "-776.60"
+   ]
+  ],
+  "sched": [
+   [
+    "Deposit",
+    "",
+    "7500.00",
+    "Paid"
+   ],
+   [
+    "Final payment",
+    "",
+    "7255.40",
+    "Upcoming"
+   ]
+  ],
+  "src": "S21, S22, S41",
+  "billed": "14755.40",
+  "llj_credits": "7500.00",
+  "llj_open": "7255.40",
+  "applied": [
+   [
+    "T7",
+    "2026-11-30",
+    "Zelle",
+    "7500.00",
+    "VERIFIED"
+   ],
+   [
+    "T8",
+    "2026-12-04",
+    "Zelle",
+    "7255.40",
+    "OWNER-CONFIRMED"
+   ]
+  ],
+  "cash": "14755.40",
+  "cash_open": "0.00",
+  "unmatched_llj_credit": "0",
+  "unposted_cash": "7255.40",
+  "payable": "0.00",
+  "position": "PAID IN FULL (T7 + owner-confirmed T8); LLJ to post T8; $0.20 overpaid"
+ },
+ {
+  "inv": "INV-017",
+  "doc": "INV-017",
+  "project": "Washer / enclosure",
+  "est": "none seen",
+  "issued": "2026-12-04",
+  "due": "2027-12-04",
+  "lines": [
+   [
+    "Labor: flat-rate project price (1 \u00d7 $2,399.31)",
+    "2399.31"
+   ]
+  ],
+  "sched": [
+   [
+    "Full balance",
+    "2027-12-04",
+    "2399.31",
+    "Paid"
+   ]
+  ],
+  "src": "S06, S23",
+  "billed": "2399.31",
+  "llj_credits": "2399.31",
+  "llj_open": "0.00",
+  "applied": [
+   [
+    "T2",
+    "2026-10-29",
+    "Venmo",
+    "2000.00",
+    "INFERENCE"
+   ]
+  ],
+  "cash": "2000.00",
+  "cash_open": "399.31",
+  "unmatched_llj_credit": "399.31",
+  "unposted_cash": "0",
+  "payable": "0.00",
+  "position": "PAID PER LLJ - $2,000 Venmo applied (inference); $399.31 LLJ credit with no identified transfer"
+ }
+]
