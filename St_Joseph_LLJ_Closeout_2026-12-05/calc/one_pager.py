@@ -195,7 +195,7 @@ assert D("3900") + D("700") - D("4507") == C["patio_over"]
 # ---------------------------------------------------------------- HTML
 tr = []
 for date, item, ref, kind, a, bb, note in lines:
-    cls = "credit" if item.startswith("Credit") else ("pay" if kind == "P" else "")
+    cls = "credit" if item.startswith("Credit") else ("pay" if kind == "P" else "chg")
     refh = f' <span class="ref">· {ref}</span>' if ref and ref != "Credit" else ""
     tr.append(f'<tr class="{cls}"><td>{date}</td><td><b>{item}</b>{refh}</td>'
               f'<td class="num">{m(a) if kind=="C" else ""}</td><td class="num">{"−"+m(a) if kind=="P" else ""}</td>'
@@ -212,14 +212,17 @@ br.append(f'<tr class="tot"><td>Balance, same as the running total</td><td class
 
 TAGC = {"Please confirm": "t-conf", "Portal update": "t-port", "Correction from me": "t-corr", "Documents": "t-doc", "Please send": "t-conf",
         "Question": "t-q", "Records": "t-doc", "No action needed": "t-ok"}
+GROUPS = [("Laundry: washer install and machine", "g-ldy", ["C05", "C04"]),
+          ("Boiler: repair and replacement closeout", "g-blr", ["C06", "C07"])]
+assert [k for _, _, ks in GROUPS for k in ks] == ORDER
 it = []
 n = 0
-for c in TABLE:
-    if c["id"] == "C11":
-        continue
-    n += 1
-    it.append(f'<tr><td class="n">{n}</td><td><b>{c["topic"]}</b><span class="tag {TAGC[c["tag"]]}">{c["tag"]}</span></td>'
-              f'<td>{c["seen"]}</td><td>{c["ask"]}</td><td class="eff">{c["effect"]}</td></tr>')
+for gname, gcls, ids in GROUPS:
+    it.append(f'<tr class="ghead {gcls}"><td colspan="5">{gname}</td></tr>')
+    for c in (next(x for x in TABLE if x["id"] == k) for k in ids):
+        n += 1
+        it.append(f'<tr class="{gcls}"><td class="n">{n}</td><td><b>{c["topic"]}</b><span class="tag {TAGC[c["tag"]]}">{c["tag"]}</span></td>'
+                  f'<td>{c["seen"]}</td><td>{c["ask"]}</td><td class="eff">{c["effect"]}</td></tr>')
 foot = next(c for c in CANDIDATES if c["id"] == "C12")["seen"]
 
 html = f"""<!DOCTYPE html>
@@ -228,20 +231,26 @@ html = f"""<!DOCTYPE html>
 <style>
 @page {{ size: Letter; margin: 0.36in 0.42in; }}
 * {{ box-sizing: border-box; }}
-body {{ font-family: Inter, "Helvetica Neue", Arial, sans-serif; color: #1d2733; font-size: 9.5px; line-height: 1.33; margin: 0; }}
+body {{ font-family: Inter, "Helvetica Neue", Arial, sans-serif; color: #1d2733; font-size: 9.2px; line-height: 1.3; margin: 0; }}
 .kick {{ font-size: 7.6px; letter-spacing: .08em; text-transform: uppercase; color: #5a6574; }}
 h1 {{ font-size: 17px; margin: 1px 0 3px; color: #14324f; }}
-h2 {{ font-size: 11.5px; margin: 8px 0 3px; color: #14324f; }}
+h2 {{ font-size: 11.5px; margin: 6px 0 3px; color: #14324f; }}
 p.lede {{ margin: 0 0 6px; font-size: 10px; }}
 table {{ width: 100%; border-collapse: collapse; }}
 th {{ background: #14324f; color: #fff; text-align: left; font-weight: 600; padding: 3.2px 5px; font-size: 8.8px; }}
-td {{ padding: 2.8px 5px; border-bottom: 1px solid #e1e6ec; vertical-align: top; }}
+td {{ padding: 2.5px 5px; border-bottom: 1px solid #e1e6ec; vertical-align: top; }}
 .num {{ text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }}
 th.num {{ text-align: right; }}
 .bal {{ font-weight: 600; }}
 .ref {{ color: #5a6574; }}
-tr.pay td {{ background: #f3f7f4; }}
-tr.credit td {{ background: #fff3d6; }}
+tr.chg td {{ background: #dfeafa; }}
+tr.pay td {{ background: #e4f4e6; }}
+tr.credit td {{ background: #c6e8b4; }}
+tr.ghead td {{ font-weight: 700; font-size: 8.4px; letter-spacing: .05em; text-transform: uppercase; padding-top: 3.5px; padding-bottom: 3.5px; }}
+tr.g-ldy td {{ background: #fdf6ea; }} tr.ghead.g-ldy td {{ background: #f3e1bd; color: #5e410c; }}
+tr.g-blr td {{ background: #f3f0fa; }} tr.ghead.g-blr td {{ background: #ddd5f0; color: #3a2b66; }}
+.legend {{ font-size: 8.2px; color: #5a6574; margin: 3px 0 0; }}
+.sw {{ display: inline-block; width: 9px; height: 9px; border-radius: 2px; vertical-align: -1px; margin: 0 3px 0 10px; border: 1px solid #c3ccd6; }}
 .cm {{ color: #36424f; }}
 tr.tot td {{ border-top: 2px solid #14324f; border-bottom: none; font-weight: 700; background: #eef2f6; font-size: 10px; }}
 .grid {{ display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; align-items: start; margin-top: 2px; }}
@@ -264,6 +273,7 @@ td b + .tag {{ display: block; width: max-content; }}
 {''.join(tr)}
 <tr class="tot"><td></td><td>Totals</td><td class="num">{m(charges)}</td><td class="num">−{m(paid)}</td><td class="num">{m(bal)}</td><td>Balance as of Dec 5</td></tr>
 </table>
+<p class="legend">Row colors:<span class="sw" style="background:#dfeafa"></span>project charge<span class="sw" style="background:#e4f4e6"></span>payment<span class="sw" style="background:#c6e8b4"></span>credit</p>
 <div class="grid">
 <div class="box">
 <p><b>What makes up the {m(bal)}:</b> the boiler repair final ({m(C["repair_open"])}) and the washer install labor ({m(C["washer_open"])}), less the patio overpayment ({m(C["patio_over"])}) and the extra $0.20 on the Dec 4 Zelle. Everything else is paid in full.</p>
