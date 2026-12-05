@@ -85,3 +85,10 @@ Checks: reconcile.py 53 asserts passed; build_report.py no placeholders left; PD
 Correction: earlier chat figures $2,747.27 -> $2,747.47 and washer midpoint ~$2,035 -> $2,230.
 One-pager for Tina: calc/one_pager.py -> St_Joseph_LLJ_OnePager_for_Tina_2026-12-05.{html,pdf} + running-balance CSV; asserts tie to calc_results.json.
 Commands: python3 -I calc/reconcile.py <ledger.csv>; python3 -I calc/build_report.py; node calc/render.js; python3 -I calc/one_pager.py; node calc/render_onepager.js
+
+=== One-pager v2 · 2026-12-05 ===
+Added: open-items table (10 rows), bridge from Tina's Dec 4 $10,002.87, balance composition box.
+Certification gate (calc/one_pager.py): 21 candidate issues from findings F01–F22 screened on G1 documented, G2 checkable by Tina,
+G3 neutral, G4 useful for closeout, G5 numbers tie, plus high confidence. 12 included, 1 held for Ricky (C13 10% vs 5%), 8 excluded.
+Automated checks (build stops on any failure): dollar-figure trace, tone screen, no internal labels, privacy screen, arithmetic, 1 page.
+Gate log: St_Joseph_LLJ_OnePager_Gate_Log_2026-12-05.csv; results: calc/onepager_certificate.txt

@@ -1,0 +1,17 @@
+One-pager certification (automated checks in calc/one_pager.py; all must pass or the build stops)
+PASS  79 dollar figures on the page; all trace to records or script arithmetic
+PASS  tone screen: none of 25 fault/intent/price-judgment terms present
+PASS  no internal evidence labels, finding IDs or source tags
+PASS  privacy screen: no phone, email, account, card or transaction numbers
+PASS  running balance: charges $28,494.49 − payments/credit $25,840.22 = $2,654.27 = calc_results payable_net
+PASS  bridge from Tina's $10,002.87 ties to $2,654.27; patio $3,900 + $700 − $4,507 = ($93.00)
+PASS  gate: 12 included (all pass G1–G5 + high confidence); 1 held for Ricky; 8 excluded
+PASS  rendered PDF is exactly 1 page (Letter)
+
+Gate criteria:
+  G1: Documented: rests on an LLJ invoice, estimate, portal record or email, a payment record, Tina's own message, or Ricky's own statement about his own transaction
+  G2: Checkable: Tina can see the same fact in her own records
+  G3: Neutral: states a fact or asks a question; no intent, fault, price judgment or speculation
+  G4: Useful for closeout: affects the balance, the records, or the closeout documents (or prevents a misunderstanding)
+  G5: Numbers tie: every dollar figure comes from the records or from script arithmetic
+  CONF: Confidence High: direct documentary evidence, no inference needed for the statement as worded
