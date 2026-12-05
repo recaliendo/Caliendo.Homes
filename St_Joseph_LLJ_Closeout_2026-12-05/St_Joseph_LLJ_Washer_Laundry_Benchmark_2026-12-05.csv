@@ -1,0 +1,13 @@
+id,component,inv017_note_text,hours_low,hours_high,rate_basis,est_low,est_high,est_mid,sources,evidence
+W1,"Electrical: 220V breaker to 120V, re-run wire, GFCI receptacle",So I switched the 220 breaker to 120 re run wire and gfi for washer,,,"Published installed cost of a new dedicated circuit ($250–$900; $570–$1,000); GFCI outlet alone $130–$300",250.00,1000.00,625.00,"S68, S69, S70",INFERENCE (hours are analyst estimates; rates and circuit costs from published sources)
+W2,Connect washer,Connect washer,1,2,Albany handyman $50–$90/h,50.00,180.00,115.00,S71,INFERENCE (hours are analyst estimates; rates and circuit costs from published sources)
+W3,Extend hot and cold lines 2 ft (PEX),Extend hot and cold water line by 2 ft using pix pipings,1,2,$50–$90/h + $30–$60 fittings,80.00,240.00,160.00,S71,INFERENCE (hours are analyst estimates; rates and circuit costs from published sources)
+W4,"Enclosure: case top and sides, rear access door to shutoff and power, paint, finish trim","Case in washer top, side and add a fully functional door at the back ... Painted ... Added finish trim",8,16,$50–$90/h + $150–$350 materials,550.00,1790.00,1170.00,"S71, S72",INFERENCE (hours are analyst estimates; rates and circuit costs from published sources)
+W5,Secure 14 loose floor planks,Secured 14 wood plank on hardwood floor that was loose,1,3,$50–$90/h,50.00,270.00,160.00,S71,INFERENCE (hours are analyst estimates; rates and circuit costs from published sources)
+TOTAL,Component build-up for the INV-017 scope,,,,INV-017 billed 2399.31: 56.8% into range; 169.31 above midpoint; 1080.69 below top,980.00,3480.00,2230.00,,calc
+V1,GE GFQ14ESSNWW 2.4 cu ft 120V ventless all-in-one (compact),,,,Home Depot: Sale / regular; listing snapshot,1349.00,1499.00,,S64,Listing price (retail); not the machine LLJ bought
+V2,"GE Profile UltraFast Combo 4.6 cu ft (PFQ83HSSWWW), ventless heat pump",,,,Best Buy: Listing,1799.99,,,S65,Listing price (retail); not the machine LLJ bought
+V3,"GE Profile UltraFast Combo 4.8 cu ft, ventless heat pump, 120V",,,,"Abt: Rebate price; offer ended Dec 2, 2026",2099.00,,,S66,Listing price (retail); not the machine LLJ bought
+V4,"GE Profile UltraFast Combo, suggested retail at launch",,,,GE (press release): MSRP,2899.00,,,S67,Listing price (retail); not the machine LLJ bought
+G1,"GE GUD27ESSMWW 3.8/5.9 cu ft stacked laundry center, 240V vented electric dryer (the unit bought Sep 17)",,,,Home Depot Pro: Price paid / list,1499.00,1749.00,,"S56, S63",VERIFIED order (owner's Home Depot Pro order)
+VTAX,V2 with 8.0% sales tax (rate from the Sep 17 Home Depot order),,,,"vs. $2,000 reported machine price",1943.99,,,,calc

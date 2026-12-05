@@ -25,6 +25,7 @@
    ]
   ],
   "src": "S14",
+  "portal": true,
   "billed": "484.62",
   "llj_credits": "0",
   "llj_open": "484.62",
@@ -38,6 +39,8 @@
    ]
   ],
   "cash": "484.62",
+  "credit": "0",
+  "applied_total": "484.62",
   "cash_open": "0.00",
   "unmatched_llj_credit": "0",
   "unposted_cash": "484.62",
@@ -78,6 +81,7 @@
    ]
   ],
   "src": "S15, S16",
+  "portal": true,
   "billed": "4507.00",
   "llj_credits": "4507.00",
   "llj_open": "0.00",
@@ -102,14 +106,23 @@
     "Zelle",
     "900.00",
     "INFERENCE"
+   ],
+   [
+    "C1",
+    "n/d",
+    "Sale credit",
+    "700.00",
+    "INFERENCE"
    ]
   ],
   "cash": "3900.00",
-  "cash_open": "607.00",
-  "unmatched_llj_credit": "607.00",
-  "unposted_cash": "0",
-  "payable": "0.00",
-  "position": "PAID PER LLJ - $607 of LLJ credit has no identified transfer (records question, not a payable)"
+  "credit": "700.00",
+  "applied_total": "4600.00",
+  "cash_open": "-93.00",
+  "unmatched_llj_credit": "0",
+  "unposted_cash": "93.00",
+  "payable": "-93.00",
+  "position": "OVERPAID $93.00 - $3,900 cash + $700 sale credit vs $4,507; LLJ to confirm the $700 entry and the $93"
  },
  {
   "inv": "INV-13",
@@ -137,6 +150,7 @@
    ]
   ],
   "src": "S17, S18",
+  "portal": true,
   "billed": "2497.50",
   "llj_credits": "2497.50",
   "llj_open": "0.00",
@@ -150,6 +164,8 @@
    ]
   ],
   "cash": "2497.50",
+  "credit": "0",
+  "applied_total": "2497.50",
   "cash_open": "0.00",
   "unmatched_llj_credit": "0.00",
   "unposted_cash": "0.00",
@@ -184,6 +200,7 @@
    ]
   ],
   "src": "S19, S20",
+  "portal": true,
   "billed": "1850.66",
   "llj_credits": "1502.50",
   "llj_open": "348.16",
@@ -197,6 +214,8 @@
    ]
   ],
   "cash": "1502.50",
+  "credit": "0",
+  "applied_total": "1502.50",
   "cash_open": "348.16",
   "unmatched_llj_credit": "0.00",
   "unposted_cash": "0.00",
@@ -235,6 +254,7 @@
    ]
   ],
   "src": "S21, S22, S41",
+  "portal": true,
   "billed": "14755.40",
   "llj_credits": "7500.00",
   "llj_open": "7255.40",
@@ -255,6 +275,8 @@
    ]
   ],
   "cash": "14755.40",
+  "credit": "0",
+  "applied_total": "14755.40",
   "cash_open": "0.00",
   "unmatched_llj_credit": "0",
   "unposted_cash": "7255.40",
@@ -264,13 +286,13 @@
  {
   "inv": "INV-017",
   "doc": "INV-017",
-  "project": "Washer / enclosure",
+  "project": "Washer install / enclosure (labor)",
   "est": "none seen",
   "issued": "2026-12-04",
   "due": "2027-12-04",
   "lines": [
    [
-    "Labor: flat-rate project price (1 \u00d7 $2,399.31)",
+    "Labor: flat-rate project price (1 \u00d7 $2,399.31); scope in the invoice notes",
     "2399.31"
    ]
   ],
@@ -282,24 +304,56 @@
     "Paid"
    ]
   ],
-  "src": "S06, S23",
+  "src": "S06, S23, S54",
+  "portal": true,
   "billed": "2399.31",
   "llj_credits": "2399.31",
   "llj_open": "0.00",
+  "applied": [],
+  "cash": "0",
+  "credit": "0",
+  "applied_total": "0",
+  "cash_open": "2399.31",
+  "unmatched_llj_credit": "2399.31",
+  "unposted_cash": "0",
+  "payable": "2399.31",
+  "position": "OPEN - no payment applied (portal Paid mark is contradicted by Tina); breakdown requested; benchmark $980-$3,480, midpoint $2,230"
+ },
+ {
+  "inv": "MACH",
+  "doc": "no invoice",
+  "project": "Ventless all-in-one machine (LLJ-procured)",
+  "est": "none",
+  "issued": "2026-10-29",
+  "due": "",
+  "lines": [
+   [
+    "All-in-one ventless washer/dryer purchase, per Tina\u2019s Dec 5 text (no receipt or invoice seen)",
+    "2000.00"
+   ]
+  ],
+  "sched": [],
+  "src": "S54, S11",
+  "portal": false,
+  "billed": "2000.00",
+  "llj_credits": "0",
+  "llj_open": "0",
   "applied": [
    [
     "T2",
     "2026-10-29",
     "Venmo",
     "2000.00",
-    "INFERENCE"
+    "REPORTED"
    ]
   ],
   "cash": "2000.00",
-  "cash_open": "399.31",
-  "unmatched_llj_credit": "399.31",
+  "credit": "0",
+  "applied_total": "2000.00",
+  "cash_open": "0.00",
+  "unmatched_llj_credit": "0",
   "unposted_cash": "0",
   "payable": "0.00",
-  "position": "PAID PER LLJ - $2,000 Venmo applied (inference); $399.31 LLJ credit with no identified transfer"
+  "position": "PAID by Oct 29 $2,000 Venmo per Tina (REPORTED); receipt, model and price needed"
  }
 ]

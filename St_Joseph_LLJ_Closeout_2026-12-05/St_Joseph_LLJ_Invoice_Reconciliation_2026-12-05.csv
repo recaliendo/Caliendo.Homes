@@ -1,10 +1,11 @@
-invoice,document,project,estimate,billed,llj_credits_dec5,llj_open_dec5,cash_applied,cash_applied_detail,open_on_cash_basis,llj_credit_without_identified_transfer,cash_not_yet_posted_by_llj,supportable_payable,position,sources
-INV-9,Invoice 9,Kitchen plumbing,—,484.62,0.00,484.62,484.62,T1 484.62 (VERIFIED),0.00,0.00,484.62,0.00,PAID - Oct 19 Venmo matches exactly; LLJ to post the credit,S14
-INV-12,Invoice 12,Patio Phase 1,EST-78f4 (approved 11/4/2026),4507.00,4507.00,0.00,3900.00,T3 2000.00 (VERIFIED) + T4 1000.00 (VERIFIED) + T5 900.00 (INFERENCE),607.00,607.00,0.00,0.00,"PAID PER LLJ - $607 of LLJ credit has no identified transfer (records question, not a payable)","S15, S16"
-PH2,none,Patio/porch Phase 2,none,0.00,0.00,0.00,0.00,,0.00,0.00,0.00,0.00,PLANNING ONLY - no approved price,S13
-INV-13,Invoice 13,Exterior door,EST-0075,2497.50,2497.50,0.00,2497.50,T6 2497.50 (REPORTED),0.00,0.00,0.00,0.00,"PAID - LLJ allocation of Nov 27 $4,000","S17, S18"
-INV-023,INV-023,Earlier boiler repair,EST-0076,1850.66,1502.50,348.16,1502.50,T6 1502.50 (REPORTED),348.16,0.00,0.00,348.16,OPEN - final $348.16; ask about reuse of Nov 27 parts before paying,"S19, S20"
-INV-018,INV-018,Boiler replacement,EST-0078 (EST-0077 base),14755.40,7500.00,7255.40,14755.40,T7 7500.00 (VERIFIED) + T8 7255.40 (OWNER-CONFIRMED),0.00,0.00,7255.40,0.00,PAID IN FULL (T7 + owner-confirmed T8); LLJ to post T8; $0.20 overpaid,"S21, S22, S41"
-INV-017,INV-017,Washer / enclosure,none seen,2399.31,2399.31,0.00,2000.00,T2 2000.00 (INFERENCE),399.31,399.31,0.00,0.00,"PAID PER LLJ - $2,000 Venmo applied (inference); $399.31 LLJ credit with no identified transfer","S06, S23"
-EXCESS,,Dec 4 Zelle over INV-018 final,,0.00,,,0.20,,-0.20,,,-0.20,Credit to Ricky; apply as LLJ confirms,S02
-TOTAL,,All seven projects,,26494.49,18406.31,8088.18,25140.22,,1354.27,1006.31,7740.02,347.96,Net payable after $0.20 credit,calc
+invoice,document,project,estimate,billed,llj_credits_dec5,llj_open_dec5,cash_applied,credit_applied,cash_applied_detail,open_on_cash_basis,llj_credit_without_identified_transfer,cash_not_yet_posted_by_llj,supportable_payable,position,sources
+INV-9,Invoice 9,Kitchen plumbing,—,484.62,0.00,484.62,484.62,0.00,T1 484.62 (VERIFIED),0.00,0.00,484.62,0.00,PAID - Oct 19 Venmo matches exactly; LLJ to post the credit,S14
+INV-12,Invoice 12,Patio Phase 1,EST-78f4 (approved 11/4/2026),4507.00,4507.00,0.00,3900.00,700.00,T3 2000.00 (VERIFIED) + T4 1000.00 (VERIFIED) + T5 900.00 (INFERENCE) + C1 700.00 (INFERENCE),-93.00,0.00,93.00,-93.00,"OVERPAID $93.00 - $3,900 cash + $700 sale credit vs $4,507; LLJ to confirm the $700 entry and the $93","S15, S16"
+PH2,none,Patio/porch Phase 2,none,0.00,0.00,0.00,0.00,,,0.00,0.00,0.00,0.00,PLANNING ONLY - no approved price,S13
+INV-13,Invoice 13,Exterior door,EST-0075,2497.50,2497.50,0.00,2497.50,0.00,T6 2497.50 (REPORTED),0.00,0.00,0.00,0.00,"PAID - LLJ allocation of Nov 27 $4,000","S17, S18"
+INV-023,INV-023,Earlier boiler repair,EST-0076,1850.66,1502.50,348.16,1502.50,0.00,T6 1502.50 (REPORTED),348.16,0.00,0.00,348.16,OPEN - final $348.16; ask about reuse of Nov 27 parts before paying,"S19, S20"
+INV-018,INV-018,Boiler replacement,EST-0078 (EST-0077 base),14755.40,7500.00,7255.40,14755.40,0.00,T7 7500.00 (VERIFIED) + T8 7255.40 (OWNER-CONFIRMED),0.00,0.00,7255.40,0.00,PAID IN FULL (T7 + owner-confirmed T8); LLJ to post T8; $0.20 overpaid,"S21, S22, S41"
+INV-017,INV-017,Washer install / enclosure (labor),none seen,2399.31,2399.31,0.00,0.00,0.00,,2399.31,2399.31,0.00,2399.31,"OPEN - no payment applied (portal Paid mark is contradicted by Tina); breakdown requested; benchmark $980-$3,480, midpoint $2,230","S06, S23, S54"
+MACH,no invoice,Ventless all-in-one machine (LLJ-procured),none,2000.00,not on portal,not on portal,2000.00,0.00,T2 2000.00 (REPORTED),0.00,0.00,0.00,0.00,"PAID by Oct 29 $2,000 Venmo per Tina (REPORTED); receipt, model and price needed","S54, S11"
+EXCESS,,Dec 4 Zelle over INV-018 final,,0.00,,,0.20,,,-0.20,,,-0.20,Credit to Ricky; apply as LLJ confirms,S02
+TOTAL,,All projects incl. reported machine purchase,,28494.49,18406.31,8088.18,25140.22,700.00,,2654.27,2399.31,7833.02,2654.27,Records-supported balance (INV-023 + INV-017 - patio $93 - $0.20); conditional on tracker items,calc

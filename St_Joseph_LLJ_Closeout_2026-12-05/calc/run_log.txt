@@ -74,3 +74,14 @@ reconcile.py: MKT dataset (17 rows), like-for-like stats (n=7, median 12000.00, 
 Outputs: + St_Joseph_LLJ_Boiler_Market_Benchmark_2026-12-05.csv; report 17 pp (7 main + 10 appendix), Appendix G added.
 Determination: within market (moderate-high confidence). Privacy: Gmail links no longer carry the account email (all versions).
 Prior v2 outputs preserved in prior_v2/.
+
+=== v4 · 2026-12-05 (after Ricky's email to Tina) ===
+Inputs added: Tina Dec 5 texts (screenshot via Ricky); Ricky statement on the $700 washer/dryer sale credit;
+Gmail read-only: GE laundry order + delivery, Home Depot plumbing receipt, Fourtin Electric order + Venmo, J.S. Venmo, Ricky's Dec 5 reply.
+Changes: T2 ($2,000 Oct 29) reallocated INV-017 -> ventless machine purchase (REPORTED); C1 $700 sale credit -> Invoice 12 (INFERENCE by amount);
+patio from $607 gap to $93 overpaid; INV-017 $2,399.31 open; washer labor component benchmark ($980-$3,480, midpoint $2,230); ventless machine prices.
+Result: billed or bought $28,494.49; cash $25,140.22 + credit $700 = $25,840.22; balance $2,654.27 (control = payable); $2,484.96 if INV-017 at midpoint.
+Checks: reconcile.py 53 asserts passed; build_report.py no placeholders left; PDF 18 pages (main 7 + appendices A-H).
+Correction: earlier chat figures $2,747.27 -> $2,747.47 and washer midpoint ~$2,035 -> $2,230.
+One-pager for Tina: calc/one_pager.py -> St_Joseph_LLJ_OnePager_for_Tina_2026-12-05.{html,pdf} + running-balance CSV; asserts tie to calc_results.json.
+Commands: python3 -I calc/reconcile.py <ledger.csv>; python3 -I calc/build_report.py; node calc/render.js; python3 -I calc/one_pager.py; node calc/render_onepager.js

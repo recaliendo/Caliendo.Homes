@@ -1,0 +1,18 @@
+date_2026,item,reference,charge,payment_or_credit,running_balance,comment
+Oct 18,Kitchen plumbing,Invoice 9,484.62,,484.62,"Diagnostic, line flush, faucet install"
+Oct 19,Venmo payment,,,484.62,0.00,Pays Invoice 9 in full (portal still shows it open)
+Oct 29,Ventless all-in-one washer/dryer,Purchased by LLJ,2000.00,,2000.00,"Machine bought for the unit, per your Dec 5 text"
+Oct 29,Venmo payment,,,2000.00,0.00,Pays for the machine
+Oct 31,Patio Phase 1,Invoice 12,4507.00,,4507.00,Deck removal and patio install
+Nov 4,Zelle payment,,,2000.00,2507.00,Patio Payment 1
+Nov 13,"Sale credit, previous washer/dryer",Credit,,700.00,1807.00,Sale proceeds credited to me; matches the $700 patio “Payment 2” on the portal
+Nov 13,Zelle payment,,,1000.00,807.00,"Patio, toward the final payment"
+Nov 20,Zelle payment,,,900.00,-93.00,"Patio, toward the final; patio now $93 over"
+Nov 24,Exterior door,Invoice 13,2497.50,,2404.50,"Door replacement and frame repair, less 10%"
+Nov 27,Boiler repair (earlier),INV-023,1850.66,,4255.16,Repair incl. circulator replacement
+Nov 27,Zelle payment,,,4000.00,255.16,"Door $2,497.50 + boiler repair deposit $1,502.50, as LLJ applied it"
+Nov 30,Boiler replacement,INV-018,14755.40,,15010.56,"$15,532 less 5%"
+Nov 30,Zelle payment,,,7500.00,7510.56,Boiler replacement deposit
+Dec 4,Washer install labor,INV-017,2399.31,,9909.87,"Circuit change to 120V, PEX, enclosure, paint, trim, floor planks"
+Dec 4,Zelle payment,,,7255.60,2654.27,Boiler replacement final (portal not yet updated)
+,Totals,,28494.49,25840.22,2654.27,Balance as of Dec 5

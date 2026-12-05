@@ -1,4 +1,4 @@
-"""Builds the HTML source and findings CSV from calc_results.json and statements.json (version 3: market benchmark)."""
+"""Builds the HTML source and findings CSV from calc_results.json and statements.json (version 4: laundry correction)."""
 import csv
 import json
 import re
@@ -77,6 +77,27 @@ SRC = [
     ("S51", "This Old House — boiler replacement cost (2026)", "$4,500–$10,000 in most cases", "https://www.thisoldhouse.com/heating-cooling/boiler-replacement-cost", "Search excerpt Dec 5"),
     ("S52", "ConsumerAffairs — cost to install a boiler (May 2026)", "Natural gas $4,000–$7,500", "https://www.consumeraffairs.com/homeowners/cost-to-install-a-boiler.html", "Search excerpt Dec 5"),
     ("S53", "HVAC Pricing Guide — boiler cost (2026)", "Standard gas, cast iron or steel, $3,500–$7,000", "https://hvacpricingguide.com/boiler-cost/", "Search excerpt Dec 5"),
+    ("S54", "Tina — Dec 5 text messages (screenshot from Ricky)", "“$2000 was for the purchase of the all in one ventless machine. The new invoice … was for everything else that’s listed”; documents to follow Monday", "", "Owner-provided screenshot, read Dec 5"),
+    ("S55", "Ricky — Dec 5 statement in this review", "Tina facilitated the sale of the previous washer and dryer; $700 was to be applied as credit", "", "Owner statement"),
+    ("S56", "Home Depot Pro — order WH45545308 confirmation", "Sep 17: GE 3.8/5.9 cu ft electric washer/dryer combo $1,499; hoses, dryer cord, unitized install, dryer duct; total $1,783.00 incl. delivery and tax. Card masked", G + "1a0b251e5689632e", "Read Dec 5"),
+    ("S57", "Home Depot Pro — delivery complete, WH45545308", "Delivered Wed, Sep 23, 2026, first-floor unit", G + "1a0ce46f90e9579c", "Read Dec 5"),
+    ("S58", "Home Depot — store receipt H1269-246611", "Sep 18: washer valve box, PEX, push-fit fittings, PVC drain; $236.79", G + "1a0b487d8feefd59", "Read Dec 5 (PDF)"),
+    ("S59", "Fourtin Electric — order form #1011 (signed)", "Sep 17: emergency 100A panel replacement; 240V 30A line and 4-wire pigtail for the stackable washer/dryer; ducting and unit install excluded; $1,000 + $750", G + "1a0b06a96749a2cf", "Read Dec 5 (PDF)"),
+    ("S60", "Venmo receipts — Fourtin Electric, Sep 18", "$1,000.00 + $750.00", G + "1a0b099a9f1b800f", "Read Dec 5 (subject lines)"),
+    ("S61", "Venmo receipt — individual payee (J.S.), Sep 18", "$1,550.00, memo “washer/dryer, cabinets and detectors work”", G + "1a0b6fadd1001f29", "Read Dec 5"),
+    ("S62", "Ricky — Dec 5 reply to Tina’s balance email", "States the Oct 29 $2,000 was paid toward the washer (v3 allocation)", G + "1a242b704df8de6c", "Sent Dec 5"),
+    ("S63", "Home Depot — GE GUD27ESSMWW listing", "Laundry center, 240-volt vented electric dryer", "https://www.homedepot.com/p/reviews/GE-White-Laundry-Center-3-8-cu-ft-Washer-and-5-9-cu-ft-240-Volt-Vented-Electric-Dryer-GUD27ESSMWW/303516041/1", "Search excerpt Dec 5"),
+    ("S64", "Home Depot — GE GFQ14ESSNWW 120V ventless all-in-one", "2.4 cu ft; $1,349 (was $1,499)", "https://www.homedepot.com/p/GE-2-4-cu-ft-White-High-Efficiency-120-Volt-Ventless-Electric-All-in-One-Washer-Dryer-Combo-GFQ14ESSNWW/312481993", "Search excerpt Dec 5"),
+    ("S65", "Best Buy — GE Profile UltraFast Combo 4.6 cu ft", "$1,799.99; ventless heat pump", "https://www.bestbuy.com/site/ge-profile-4-6-cu-ft-ultrafast-combo-electric-washer-dryer-with-steam-and-ventless-heat-pump-technology-white/6589803.p", "Search excerpt Dec 5"),
+    ("S66", "Abt — GE Profile UltraFast Combo 4.8 cu ft", "$2,099 with rebate (ended Dec 2, 2026); 120V ventless design", "https://www.abt.com/GE-Profile-ADA-4.8-Cu.-Ft.-UltraFast-Washer-Dryer-Combo-With-Ventless-Heat-Pump-Technology-in-Sapphire-Blue-PFQ97HSPVRS/p/238044.html", "Search excerpt Dec 5"),
+    ("S67", "RetailWire — GE Profile UltraFast Combo launch", "Suggested retail $2,899", "https://retailwire.com/press-releases/ge-profile-launches-award-winning-all-in-one-laundry-solution-for-a-smarter-cleaning-experience/", "Search excerpt Dec 5"),
+    ("S68", "HomeGuide — cost to install a dedicated circuit", "$250–$900 labor and materials", "https://homeguide.com/costs/cost-to-install-a-dedicated-circuit", "Search excerpt Dec 5"),
+    ("S69", "Angi — dedicated circuit cost (2026)", "$570–$1,000 typical", "https://angi.com/articles/cost-to-install-dedicated-circuit.htm", "Search excerpt Dec 5"),
+    ("S70", "Angi — GFCI outlet installation cost (2026)", "$130–$300; average $210", "https://angi.com/articles/how-much-should-it-cost-electrician-replace-combination-gfci-switch-and-receptacle.htm", "Search excerpt Dec 5"),
+    ("S71", "HomeBlue — handyman prices, Albany NY", "$50–$90 per hour (undated)", "https://www.homeblue.com/handyman/albany-ny-handyman-prices.htm", "Search excerpt Dec 5"),
+    ("S72", "Fixr — laundry room remodeling cost", "Labor $65–$85/h for simple installs; compact closet setups $1,200–$2,400 incl. appliances", "https://www.fixr.com/costs/laundry-room-remodeling", "Search excerpt Dec 5"),
+    ("S73", "City of Albany — Electric Permit Application", "Permits issued only to electricians licensed in the City; rough and final inspections; $75 general wiring, existing building", "https://albanyny.gov/DocumentCenter/View/2393/Electric-Permit-Application", "Search excerpt Dec 5"),
+    ("S74", "Gmail search, Dec 5 (read-only): laundry and appliance records", "Found S56–S61; no receipt for a ventless machine; no LLJ message about the $700 sale", "", "Read Dec 5"),
 ]
 SRC_URL = {s[0]: s[3] for s in SRC}
 
@@ -107,13 +128,14 @@ def waterfall():
     steps = [
         ("Tina’s Dec 4 demand", C["demand_total"], "total", "REPORTED"),
         ("Dec 4 Zelle applied to INV-018 (to $0.00)", -C["repl_open_before"], "delta", "OWNER-CONFIRMED"),
-        ("Oct 29 $2,000 Venmo applied to washer", -D("2000.00"), "delta", "INFERENCE"),
-        ("Washer remainder LLJ marks paid (Dec 5)", -C["washer_gap"], "delta", "REPORTED"),
-        ("Open: INV-023 repair final", C["repair_open"], "total", "SUPPORTED"),
+        ("Tina’s position: repair + washer labor", C["after_t8"], "total", "REPORTED"),
+        ("Patio overpaid: $3,900 cash + $700 credit − $4,507", -C["patio_over"], "delta", "INFERENCE"),
         ("$0.20 overpaid on INV-018", -C["excess"], "delta", "OWNER-CONFIRMED"),
-        ("Supported payable", C["payable_net"], "total", "SUPPORTED"),
+        ("Records-supported balance", C["payable_net"], "total", "SUPPORTED"),
+        ("Option: INV-017 at benchmark midpoint", -C["wb_above_mid"], "delta", "INFERENCE"),
+        ("Balance with that option", C["payable_if_mid"], "total", "INFERENCE"),
     ]
-    W, H, left, top, bh, gap = 690, 7 * 25 + 6, 260, 3, 19, 6
+    W, H, left, top, bh, gap = 690, len(steps) * 25 + 6, 270, 3, 19, 6
     scale = (W - left - 95) / float(C["demand_total"])
     y, run = top, D(0)
     fills = {"REPORTED": "#c98a1c", "OWNER-CONFIRMED": "#0d5c63", "INFERENCE": "#8a93a1", "SUPPORTED": "#b8461e"}
@@ -147,20 +169,27 @@ def statements():
             rows.append(f"<tr><td>{desc}</td><td class='num'>{d(a)}</td></tr>")
         rows.append(f"<tr class='total'><td>Billed</td><td class='num'>{d(st['billed'])}</td></tr>")
         rows.append("<tr><td colspan='2' class='hd'>LLJ payment schedule (portal, Dec 5)</td></tr>")
+        if not st["sched"]:
+            rows.append(f"<tr><td colspan='2'>No LLJ invoice or portal record; purchase reported by Tina {b('REPORTED')}</td></tr>")
         for lab, due, a, stt in st["sched"]:
             tag = b("REPORTED", "PAID") if stt == "Paid" else b("PENDING", "UPCOMING")
             due_s = f" · due {due[5:7].lstrip('0')}/{due[8:].lstrip('0')}/{due[2:4]}" if due else ""
             rows.append(f"<tr><td>{lab}{due_s} {tag}</td><td class='num'>{d(a)}</td></tr>")
-        rows.append("<tr><td colspan='2' class='hd'>Payments applied (this reconciliation)</td></tr>")
+        rows.append("<tr><td colspan='2' class='hd'>Payments and credits applied (this reconciliation)</td></tr>")
+        if not st["applied"]:
+            rows.append(f"<tr><td>None {b('NEEDS EVIDENCE', 'NO PAYMENT IDENTIFIED')}</td><td class='num'>$0.00</td></tr>")
         for tx, dt, ch, a, c in st["applied"]:
-            rows.append(f"<tr><td>{tx} · {dt[5:7].lstrip('0')}/{dt[8:].lstrip('0')} {ch} {b(c)}</td><td class='num'>−{d(a)}</td></tr>")
+            when = "" if dt == "n/d" else f" · {dt[5:7].lstrip('0')}/{dt[8:].lstrip('0')}"
+            rows.append(f"<tr><td>{tx}{when} {ch} {b(c)}</td><td class='num'>−{d(a)}</td></tr>")
         if st["inv"] == "INV-018":
             rows.append(f"<tr><td>Overpaid on T8, held as credit {b('OWNER-CONFIRMED')}</td><td class='num'>({d(C['excess'])})</td></tr>")
-        rows.append(f"<tr class='sub'><td>Balance per LLJ portal · on cash basis</td><td class='num'>{d(st['llj_open'])} · {d(st['cash_open'])}</td></tr>")
+        llj = d(st['llj_open']) if st.get("portal", True) else "n/a"
+        rows.append(f"<tr class='sub'><td>Balance per LLJ portal · on cash + credit basis</td><td class='num'>{llj} · {d(st['cash_open'])}</td></tr>")
         pay = st["payable"]
         rows.append(f"<tr class='total'><td>Supportable payable</td><td class='num'>{d(pay)}</td></tr>")
+        when = "paid" if not st.get("portal", True) else "issued"
         boxes.append(
-            f"<div class='stmt'><div class='sh'><b>{st['project']}</b> · {st['doc']} · est. {st['est']} · issued "
+            f"<div class='stmt'><div class='sh'><b>{st['project']}</b> · {st['doc']} · est. {st['est']} · {when} "
             f"{st['issued'][5:7].lstrip('0')}/{st['issued'][8:].lstrip('0')} {s(*[x.strip() for x in st['src'].split(',')])}</div>"
             f"<table class='st'>{''.join(rows)}</table><div class='pos'>{st['position'].replace(' - ', ' — ', 1)}</div></div>")
     return "\n".join(boxes)
@@ -168,24 +197,24 @@ def statements():
 
 # ---------------------------------------------------------------- findings register
 FIND = [
-    ("F01", "Cash", f"All eight transfers to LLJ-related payees total {d(C['cash_total'])}: {d(C['zelle_posted'])} posted Zelle and {d(C['venmo_completed'])} completed Venmo (records reviewed), plus the Dec 4 {d(C['t8'])} Zelle that the ledger file lists as pending and Ricky confirmed on Dec 5 went through.",
-     "OWNER-CONFIRMED", d(C['t8']) + " owner-confirmed", "Treat INV-018 as paid; don’t resend", "The ledger file and the owner’s confirmation differ only in timing; a bank record closes it.", "Bank statement line or Zelle completion notice for Dec 4 (keep on file)", "Ricky", 2, "S02, S42"),
-    ("F02", "Demand", f"Tina’s {d(C['demand_total'])} demand (Dec 4, 3:20 p.m.) is superseded: it predates the Dec 4 Zelle, and it billed a washer invoice that LLJ’s own portal shows paid in full on Dec 5.",
-     "REPORTED", d(C['demand_total']), "Do not pay as billed", "The demand is the issuer’s claim at a point in time, not a reconciled balance.", "Corrected statement (see tracker 1–2)", "LLJ", 1, "S04, S23"),
+    ("F01", "Cash", f"All eight transfers to LLJ-related payees total {d(C['cash_total'])}: {d(C['zelle_posted'])} posted Zelle and {d(C['venmo_completed'])} completed Venmo (records reviewed), plus the Dec 4 {d(C['t8'])} Zelle that the ledger file lists as pending and Ricky confirmed on Dec 5 went through. Separately, a {d(C['credit_total'])} non-cash credit from the sale of the previous washer/dryer is owed to Ricky (his Dec 5 statement).",
+     "OWNER-CONFIRMED", d(C['t8']) + " owner-confirmed; " + d(C['credit_total']) + " credit", "Treat INV-018 as paid; don’t resend", "The ledger file and the owner’s confirmation differ only in timing; a bank record closes it.", "Bank statement line or Zelle completion notice for Dec 4 (keep on file)", "Ricky", 2, "S02, S42, S55"),
+    ("F02", "Demand", f"Tina’s {d(C['demand_total'])} demand (Dec 4, 3:20 p.m.) predates the Dec 4 Zelle. Net of it, her position is {d(C['after_t8'])}: repair final {d(C['repair_open'])} + washer labor {d(C['washer_open'])}. Her Dec 5 text confirms the washer view: the $2,000 bought the machine and INV-017 covers everything else listed.",
+     "REPORTED", d(C['after_t8']) + " LLJ position", "Do not pay as billed; reconcile to " + d(C['payable_net']), "The demand is the issuer’s claim at a point in time; the $700 sale credit and the $93 patio overpayment are not in it.", "Corrected statement from LLJ (tracker 1–3)", "LLJ", 1, "S04, S54"),
     ("F03", "Replacement", f"INV-018 ({d(C['signed'])}) is paid in full by the Nov 30 $7,500 and the Dec 4 {d(C['t8'])}, with a {d(C['excess'])} overpayment. On Dec 5 the portal still listed the final {d(C['repl_open_before'])} as “Upcoming.”",
      "OWNER-CONFIRMED", "$0.00 open; $0.20 credit", "No further replacement payment", "Until LLJ posts it, the portal overstates the balance by " + d(C['repl_open_before']) + ".", "LLJ posts T8 to INV-018 and states how the $0.20 is treated", "LLJ", 1, "S22, S02, S42"),
-    ("F04", "$4,000 split", f"The Nov 27 $4,000 memo says washer/dryer and heat. LLJ’s Dec 5 records apply it consistently: Invoice 13 paid in full ($2,497.50) and the INV-023 deposit ($1,502.50). Across door + repair + washer, the combined open total is {d(C['door_repair_washer_open'])} before other credits under any split.",
-     "REPORTED", "$0 net", "Accept LLJ’s split", "The split decides which invoice stays open, not how much is open.", "None further; the split now appears on both invoices", "—", 3, "S02, S18, S20"),
-    ("F05", "Washer", f"INV-017 ({d('2399.31')}) was marked paid and deleted on Dec 4, then billed in Tina’s demand. On Dec 5 it shows Paid, balance $0.00, due date Dec 4, 2027. Per Ricky’s instruction, the Oct 29 $2,000 “appliance work” Venmo is applied to it (most logical match; no invoice names it). The other {d(C['washer_gap'])} of LLJ’s paid mark has no identified transfer.",
-     "INFERENCE", "$0 payable; " + d(C['washer_gap']) + " records question", "Close the washer line", "LLJ’s own record now says paid; the $2,000 Venmo is the only appliance-labeled payment.", "LLJ names the payment(s) behind the $2,399.31 paid mark", "LLJ", 2, "S23, S06, S11, S42"),
-    ("F06", "Patio", f"Invoice 12 schedule: $2,000 (due Nov 5), $700 (due Nov 13), $1,807 (due Dec 3), all Paid = {d('4507.00')}. Bank: $2,000 Nov 4, $1,000 Nov 13 (memo cites the $1,807 installment), $900 Nov 20 = {d('3900.00')}. Gap {d(C['patio_gap'])}.",
-     "INFERENCE", d(C['patio_gap']) + " records question (not a payable)", "Ask source of the $700 entry", "LLJ’s credit favors Ricky; unexplained credits can later be reversed.", "LLJ receipt detail for the $700 and $1,807 entries", "LLJ", 3, "S16, S02"),
+    ("F04", "$4,000 split", f"The Nov 27 $4,000 memo says washer/dryer and heat. LLJ’s Dec 5 records apply it to Invoice 13 in full ($2,497.50) and the INV-023 deposit ($1,502.50), not to the washer. Across door + repair + washer labor the combined open total is {d(C['door_repair_washer_open'])} under any split, so the split does not change the amount open.",
+     "REPORTED", "$0 net", "Accept LLJ’s split", "The split decides which invoice stays open, not how much is open.", "None further; the split appears on both invoices", "—", 3, "S02, S18, S20"),
+    ("F05", "Washer labor", f"INV-017 ({d(C['washer_billed'])}, issued Dec 4) is one flat-rate labor line; the scope is in its notes: 220V breaker switched to 120V, wire re-run, GFCI; washer connected; hot and cold lines extended 2 ft in PEX; washer cased in (top, side) with a rear access door to the shutoff and power; walls painted white, top black; finish trim; 14 loose floor planks secured. No payment is applied to it in v4. LLJ’s portal shows it Paid ($0.00), but Tina’s Dec 4 demand and Dec 5 text treat it as owed.",
+     "REPORTED", d(C['washer_open']) + " open", "Pay on receipt of a breakdown", "The portal’s Paid mark has no payment behind it; it is a records correction, not a credit Ricky can rely on.", "Hours and materials breakdown; who did the electrical work; LLJ corrects the portal status", "LLJ", 1, "S23, S06, S54"),
+    ("F06", "Patio", f"Invoice 12 schedule: $2,000 (Nov 5), $700 (Nov 13), $1,807 (Dec 3), all Paid = $4,507.00. Cash: $2,000 Nov 4, $1,000 Nov 13 (memo cites the $1,807 installment), $900 Nov 20 = $3,900.00. The {d(C['credit_total'])} sale credit Ricky describes matches the $700 entry, which had no transfer behind it (v3 gap {d(C['patio_gap_v3'])}). With it, $4,600 was credited against $4,507: {d(C['patio_over'])} overpaid, because T4 + T5 ($1,900) exceed the $1,807 final.",
+     "INFERENCE", "(" + d(C['patio_over']) + ") credit to Ricky", "Ask LLJ to confirm and credit the $93", "Closes the v3 patio question; the $93 reduces the balance.", "LLJ confirms the $700 entry is the sale credit and states where the extra $93 went", "LLJ", 2, "S16, S02, S55"),
     ("F07", "Plumbing", f"Invoice 9 ({d(C['inv9'])}: labor $300 + materials $184.62) still shows the full balance “Upcoming” with no payment recorded on Dec 5, although the Oct 19 Venmo matches it exactly. Not in Tina’s demand.",
      "VERIFIED", "$484.62 (records only)", "Ask LLJ to post the credit", "Prevents a future re-bill of a paid invoice.", "LLJ portal credit on Invoice 9", "LLJ", 2, "S10, S14"),
     ("F08", "Repair parts", f"INV-023’s final {d(C['repair_open'])} is open on both LLJ’s record and the cash evidence. The Nov 27 repair installed a new circulator motor, new isolation valves and a new thermocouple; three days later EST-0078 removed the boiler and supplied circulator(s) and isolation valves. Whether the Nov 27 parts were reused is not documented.",
      "NEEDS EVIDENCE", "≤ " + d(C['repair_open']), "Ask before paying the final", "Parts may have gone out with the old boiler. A question, not a duplicate-billing finding.", "LLJ note on circulator/valves/thermocouple reused or removed, and any credit", "LLJ", 2, "S19, S20, S21"),
-    ("F09", "Control total", f"Billed {d(C['billed_total'])} − all cash {d(C['cash_total'])} = {d(C['cash_basis_open'])}. That equals the supported payable {d(C['payable_net'])} plus {d(C['unmatched_credit'])} of LLJ paid marks with no identified transfer (patio {d(C['patio_gap'])} + washer {d(C['washer_gap'])}).",
-     "INFERENCE", d(C['cash_basis_open']) + " control", "Settle on LLJ’s records; keep the gap documented", "If LLJ ever reversed those credits, the maximum exposure is " + d(C['cash_basis_open']) + ".", "LLJ statement naming the payments behind the $700 patio and $399.31 washer credits", "LLJ", 2, "calc"),
+    ("F09", "Control total", f"Billed {d(C['billed_total'])} + reported machine {d(C['machine'])} = {d(C['billed_all'])}; less cash {d(C['cash_total'])} and the sale credit {d(C['credit_total'])} = {d(C['cash_basis_open'])}. That equals the records-supported balance. LLJ’s portal, once T1, T8 and the patio $93 are posted, would show {d(C['llj_open_after_posting'])} because it marks INV-017 Paid; adding back INV-017 ({d(C['unmatched_credit'])}) and the $0.20 gives the same {d(C['payable_net'])}.",
+     "INFERENCE", d(C['cash_basis_open']) + " control = balance", "Use " + d(C['payable_net']) + " as the ceiling", "No LLJ Paid mark without a payment is relied on; both views tie to the cent.", "LLJ corrected statement", "LLJ", 2, "calc"),
     ("F10", "Boiler closeout", "The boiler is operating, and Ricky confirms his installed-boiler media validates the installed components (boiler, tank, circulator, copper, valves, flue, electrical); that media was not provided to this review. Photos cannot show license, permit or test results. No installer legal name, license number, permit ID, inspection booking or result, startup record or warranty paperwork has been received. Tina’s plan to schedule an inspection Monday, Dec 7 is not a booking.",
      "NEEDS EVIDENCE", "Compliance, not dollars", "Request closeout packet", "Operating heat is not proof of permit, inspection or license.", "Installer/license, permit ID, inspection result, startup sheet, warranty registration", "LLJ", 1, "S09, S08, S22, S43"),
     ("F11", "Permit search", "Dec 5 re-check of Albany’s public portal (address and parcel) still returns only BLDG21-27673 (2021 building alteration, closed). No boiler permit or inspection appears publicly.",
@@ -202,6 +231,16 @@ FIND = [
      "INFO", d(C['signed_vs_nov30']) + " (informational)", "Raise only if 10% was the understood price", "Keeps one contract price on record.", "None needed unless Ricky disputes", "Ricky", 3, "S01, S21, S41"),
     ("F17", "Equipment reference", "Webb’s page carries $3,311.89 in structured data for the AG4-HN (account required), but larger sibling models display lower prices (AG5-HN $2,534.63; AG6-HN $2,905.82). $3,311.89 may be a list rather than net figure.",
      "INFERENCE", "Weakens the equipment reference", "Treat equipment cost as unverified", "Contract minus equipment is not a labor or margin figure in any case.", "LLJ supplier invoice (optional) or trade quote", "—", 3, "S30"),
+    ("F18", "Ventless machine", f"Per Tina (Dec 5), the Oct 29 {d(C['machine'])} Venmo (memo “Appliance work - saint Joseph”) bought the all-in-one ventless machine. No receipt, model, retailer or LLJ invoice has been seen. Market for 120V ventless all-in-ones: compact GE 2.4 cu ft $1,349–$1,499; full-size GE Profile UltraFast Combo $1,799.99 (4.6 cu ft) to $2,099 (4.8 cu ft, rebate), $2,899 at launch. A $1,799.99 unit with 8.0% tax is {d(C['v2_taxed'])}. $2,000 fits a full-size heat-pump combo at retail; it would be high for a compact unit.",
+     "NEEDS EVIDENCE", "Up to the difference from the receipt", "Ask for the receipt before treating the $2,000 as final", "Confirms what Ricky owns and the warranty holder; settles whether any of the $2,000 was not spent on the unit.", "Receipt: model, retailer, date, price, purchaser; manufacturer warranty registration", "LLJ", 1, "S54, S11, S64, S65, S66, S67, S56"),
+    ("F19", "Washer labor price", f"A component build-up for the INV-017 scope gives {d(C['wb_lo'])}–{d(C['wb_hi'])} (midpoint {d(C['wb_mid'])}): electrical $250–$1,000; connection $50–$180; PEX $80–$240; enclosure $550–$1,790; planks $50–$270. INV-017 sits {C['wb_pos']}% into that range, {d(C['wb_above_mid'])} above the midpoint and {d(C['wb_below_hi'])} below the top. Not above market on this test, but unsupported: no hours, materials or electrician are stated. The line text is generic and the notes end “Can you help me with an estimate for this job,” wording that reads like an estimating-tool prompt.",
+     "INFERENCE", "Up to " + d(C['wb_above_mid']) + " at the midpoint", "Ask for the breakdown; settling at the midpoint is an option", "Hours are estimates and rates partly undated; confidence low–moderate.", "LLJ hours and materials; optional: one local handyman quote for the same scope", "LLJ / Ricky", 2, "S23, S68, S69, S70, S71, S72"),
+    ("F20", "Laundry history", f"Sep 17: Ricky bought a GE GUD27ESSMWW stacked laundry center (240V vented electric dryer) for {d(C['ge_order'])}, delivered Sep 23. Sep 17–18: Fourtin Electric’s signed order ({d(C['fourtin'])} total, mainly a panel replacement) ran a 240V 30A line and 4-wire pigtail “for stackable washer and dryer unit.” Sep 18: plumbing supplies {d(C['hd_plumb'])} and $1,550 to an individual payee for “washer/dryer, cabinets and detectors work.” INV-017 later switched that circuit to 120V for the ventless machine, and the previous unit was sold for $700. Known laundry-specific spend: {d(C['laundry_known'])} net of the credit, excluding the laundry shares of the Fourtin and $1,550 payments.",
+     "VERIFIED", "Context; no claim", "None; keep for cost basis", "The September 240V vented setup was replaced about ten weeks later. Records the cost; no fault is assigned.", "Which unit was sold, to whom, when and for how much (sale record)", "Ricky / LLJ", 3, "S56, S57, S58, S59, S60, S61, S55, S23"),
+    ("F21", "Electrical permit", "INV-017’s electrical work (breaker change, new wire, GFCI) is work for which Albany issues electrical permits only to City-licensed electricians, with rough and final inspections. Who did it and whether a permit was filed is not documented.",
+     "NEEDS EVIDENCE", "Compliance", "Ask who did the work and for any permit ID", "Safety and insurance record for a converted circuit. A question, not a finding of fault.", "Electrician’s name and Albany license; permit ID or a statement that none was filed", "LLJ", 2, "S23, S73"),
+    ("F22", "v3 correction", "Version 3 applied the Oct 29 $2,000 to INV-017 as an owner-directed inference. The handoff had cautioned “do not assume washer,” and three clues pointed elsewhere: the payment came five weeks before the invoice, INV-017 is labor only, and its email is titled “washer project Balance.” Ricky’s Dec 5 reply to Tina restates the v3 allocation.",
+     "INFO", "Balance moves from $347.96 (v3) to " + d(C['payable_net']), "Correct the $2,000 line in the next message", "Keeps the written record consistent with Tina’s explanation.", "One-line correction in Ricky’s next message (approved by Ricky)", "Ricky", 1, "S01, S11, S06, S62, S54"),
 ]
 
 with open(OUT / "St_Joseph_LLJ_Findings_and_Closeout_2026-12-05.csv", "w", newline="") as fh:
@@ -242,16 +281,34 @@ def mktrows():
     return "\n".join(rows)
 
 
+def wbrows(kind):
+    rows = []
+    with open(OUT / "St_Joseph_LLJ_Washer_Laundry_Benchmark_2026-12-05.csv") as fh:
+        for r in csv.DictReader(fh):
+            if kind == "W" and r["id"].startswith("W"):
+                hrs = f"{r['hours_low']}–{r['hours_high']} h" if r["hours_low"] else "published cost"
+                rows.append(f"<tr><td class='mono'>{r['id']}</td><td>{r['component']}<div class='sub'>“{r['inv017_note_text']}”</div></td><td>{hrs}; {r['rate_basis']}</td>"
+                            f"<td class='num'>${D(r['est_low']):,.0f}–${D(r['est_high']):,.0f}</td><td>{s(*[x.strip() for x in r['sources'].split(',')])}</td></tr>")
+            if kind == "V" and r["id"][0] in "VG" and r["id"] != "VTAX":
+                pr = f"${D(r['est_low']):,.2f}" + (f" (was ${D(r['est_high']):,.2f})" if r["est_high"] else "")
+                rows.append(f"<tr><td class='mono'>{r['id']}</td><td>{r['component']}</td><td>{r['rate_basis']}</td><td class='num'>{pr}</td>"
+                            f"<td>{s(*[x.strip() for x in r['sources'].split(',')])}</td></tr>")
+    return "\n".join(rows)
+
+
 css = (HERE / "report.css").read_text()
 html = (HERE / "report_template.html").read_text()
-RAW = ("pos_emp", "pos_gh", "n_checks", "ne_n", "ne_below", "ne_pct", "ne_ratio", "nat_ratio", "swap_ratio", "swap_adders_ratio")
+RAW = ("pos_emp", "pos_gh", "wb_pos", "n_checks", "ne_n", "ne_below", "ne_pct", "ne_ratio", "nat_ratio", "swap_ratio", "swap_adders_ratio")
 repl = {k: d(v) for k, v in C.items() if k not in RAW}
 repl.update({k: str(C[k]) for k in RAW})
+repl["total_in"] = d(C["cash_total"] + C["credit_total"])
+repl["wb_hi_minus"] = d(C["wb_below_hi"])
 repl.update(n_src=str(len(SRC)), n_find=str(len(FIND)))
 for k, v in repl.items():
     html = html.replace("{{" + k + "}}", v)
 html = (html.replace("{{CSS}}", css).replace("{{WATERFALL}}", waterfall()).replace("{{SOURCES}}", srcrows())
-        .replace("{{FIND_ALL}}", findrows()).replace("{{MARKET}}", mktrows()).replace("{{STATEMENTS}}", statements()))
+        .replace("{{FIND_ALL}}", findrows()).replace("{{MARKET}}", mktrows())
+        .replace("{{WASHER}}", wbrows("W")).replace("{{VENTLESS}}", wbrows("V")).replace("{{STATEMENTS}}", statements()))
 html = re.sub(r"\{\{B:([A-Z\- ]+)(?:\|([^}]*))?\}\}", lambda mm: b(mm.group(1), mm.group(2)), html)
 html = re.sub(r"\{\{S:([^}]*)\}\}", lambda mm: s(*[x.strip() for x in mm.group(1).split(",")]), html)
 left = re.findall(r"\{\{[^}]*\}\}", html)
