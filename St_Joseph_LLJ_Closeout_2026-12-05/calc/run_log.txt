@@ -93,3 +93,7 @@ G3 neutral, G4 useful for closeout, G5 numbers tie, plus high confidence. 12 inc
 Automated checks (build stops on any failure): dollar-figure trace, tone screen, no internal labels, privacy screen, arithmetic, 1 page.
 Gate log: St_Joseph_LLJ_OnePager_Gate_Log_2026-12-05.csv; results: calc/onepager_certificate.txt
 2026-12-05 owner decisions: C13 (Nov 30 email 10% vs invoice 5%) excluded from the one-pager per Ricky; Monday documents line kept (Tina told Ricky by phone). Page content unchanged.
+2026-12-05 one-pager v3 (Ricky's edits): removed items for the $700 credit (math reconciles), portal posting (lag accepted by both),
+EST-0077 scope, signed estimates, $4,000 memo. Washer labor item now asks for photos of the finished work, a breakdown and who did the circuit work.
+Boiler item reflects Tina's call (inspection next week, warranty info coming); asks installer name + Albany license, permit number, inspection result.
+Startup sheet dropped. 4 open items; all checks pass; 1 page.

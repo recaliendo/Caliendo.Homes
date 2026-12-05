@@ -69,53 +69,53 @@ CANDIDATES = [
     dict(id="C01", refs="F06, F02", topic="$700 sale credit and the patio", tag="Please confirm",
          seen="The previous washer/dryer was sold and $700 was to be credited to me. Invoice 12 lists a $700 “Payment 2” on Nov 13 that has no transfer from me, so I’ve shown it as the credit. With it, the patio comes to $93 over ($3,900 paid + $700 vs $4,507).",
          ask="Confirm the $700 is the sale credit (sale date for my records), and apply the $93 to the open balance.",
-         effect="−$93.00 (included)", gate=P, decision="INCLUDE",
-         reason="Credit is Ricky's own statement; the $700 portal entry and the $3,900 of transfers are records. The match is presented as a question, not a conclusion."),
+         effect="−$93.00 (included)", gate=P, decision="OWNER-EXCLUDE",
+         reason="Removed by Ricky (Dec 5): the running balance already shows the credit and the math reconciles."),
     dict(id="C02", refs="F05", topic="INV-017 portal status", tag="Portal update",
          seen="The portal shows INV-017 ($2,399.31) as Paid, but I haven’t paid it yet, and your Dec 5 text treats it as open. Its due date also reads Dec 4, 2027.",
          ask="Set it back to open (and check the due date). I’ve kept the $2,399.31 in the balance.",
-         effect="None (already counted as open)", gate=P, decision="INCLUDE",
-         reason="Portal status, due date (source text: Due Dec 4, 2027) and payment records are direct evidence; Tina's text agrees it is open."),
+         effect="None (already counted as open)", gate=P, decision="OWNER-EXCLUDE",
+         reason="Removed by Ricky (Dec 5): both sides accept that portal posting lagged during back-to-back projects; INV-017 is open in the running balance and Tina treats it as open."),
     dict(id="C03", refs="F07, F03, F01", topic="Payments not yet posted", tag="Portal update",
          seen="Invoice 9 still shows $484.62 due (paid by Venmo Oct 19). INV-018 still shows the $7,255.40 final as upcoming (paid by Zelle Dec 4).",
          ask="Post both. Happy to send the payment confirmations.",
-         effect="None (already paid)", gate=P, decision="INCLUDE",
-         reason="Venmo completed in ledger; Dec 4 Zelle confirmed by Ricky (his own transfer); portal statuses read Dec 5."),
+         effect="None (already paid)", gate=P, decision="OWNER-EXCLUDE",
+         reason="Removed by Ricky (Dec 5): portal posting lag accepted by both sides; payments are in the running balance."),
     dict(id="C04", refs="F22, F18", topic="The Oct 29 $2,000", tag="Correction from me",
          seen="My Dec 5 email put the $2,000 toward the washer invoice. Your text says it bought the ventless machine, so I’ve shown it that way above.",
          ask="The receipt or model number for the machine, so I can register the warranty.",
          effect="None (machine paid in full)", gate=P, decision="INCLUDE",
          reason="Ricky's email and Tina's text are both in writing. The request is a document, not a price question."),
-    dict(id="C05", refs="F05, F21", topic="INV-017 details", tag="Documents",
-         seen="INV-017 is one flat-rate line, with the work described in the notes, including switching the 220V breaker to 120V and re-running the wire.",
-         ask="A short breakdown (hours and materials), plus who did the circuit work and any electrical permit or inspection for it.",
-         effect="None", gate=P, decision="INCLUDE",
+    dict(id="C05", refs="F05, F21", topic="Washer install labor · INV-017 · $2,399.31", tag="Please send",
+         seen="This is most of the remaining balance, and I haven’t been able to see the finished work yet: the 220V-to-120V breaker change with new wire and GFCI, the 2 ft PEX extension, the enclosure with the rear access door to the shutoff and outlet, paint and trim, and the 14 re-secured floor planks.",
+         ask="A few photos of the finished area, a short breakdown of hours and materials, and who did the circuit work (and any electrical permit for it).",
+         effect="In the balance", gate=P, decision="INCLUDE",
          reason="Invoice text is direct evidence; the request is standard closeout documentation. Market benchmark (F19) deliberately not mentioned."),
     dict(id="C06", refs="F08", topic="Nov 27 repair parts", tag="Question",
          seen="The Nov 27 repair (INV-023) put in a new circulator motor, isolation valves and a thermocouple; the boiler was replaced three days later.",
          ask="Were any of those parts reused or returned? Just want the $348.16 final to reflect whatever happened.",
          effect="May adjust the $348.16 final", gate=P, decision="INCLUDE",
          reason="Both scopes are in LLJ documents; worded as a question with no assumption about the answer."),
-    dict(id="C07", refs="F10, F11", topic="Boiler closeout papers", tag="Documents",
-         seen="The new boiler is running. I don’t have the closeout papers yet; thanks for getting documents together for Monday.",
-         ask="Installer name and Albany license number, permit number, inspection result, startup sheet, warranty registration.",
+    dict(id="C07", refs="F10, F11", topic="Boiler inspection and warranty", tag="Documents",
+         seen="Thanks for scheduling the inspection next week and for sending over the warranty info.",
+         ask="For my files: the installer’s name and Albany license number, the permit number, and the inspection result once it’s done.",
          effect="None", gate=P, decision="INCLUDE",
-         reason="Absence of documents in Ricky's files is a verified gap; the public-portal search result (F11) is NOT stated because a no-match is not proof. Monday timing confirmed by Ricky (Tina told him by phone)."),
+         reason="Absence of documents in Ricky's files is a verified gap; the public-portal search result (F11) is NOT stated because a no-match is not proof. Inspection next week and warranty info per Tina's call with Ricky; startup sheet dropped at Ricky's request."),
     dict(id="C08", refs="F12", topic="EST-0077 items", tag="Question",
          seen="EST-0077 (Nov 29) listed a chemical flush, a backflow preventer on the fill line, a gas dirt leg, a chimney-liner check and permit filing. EST-0078 (Nov 30), same base price, doesn’t list them.",
          ask="Which of these were done? Helps with the warranty and inspection.",
-         effect="None (scope record)", gate=P, decision="INCLUDE",
-         reason="Written comparison of two LLJ estimates; no claim about what was or was not done."),
+         effect="None (scope record)", gate=P, decision="OWNER-EXCLUDE",
+         reason="Removed by Ricky (Dec 5): scope record only."),
     dict(id="C09", refs="F15", topic="Signed estimates", tag="Records",
          seen="The EST-0078 “approved and signed” email came Dec 4, but the estimate page still shows Pending; EST-0075 (door) and EST-0076 (repair) also show Pending.",
          ask="Signed PDFs of EST-0078, and EST-0075/0076 if signed.",
-         effect="None", gate=P, decision="INCLUDE",
-         reason="Email time stamp and page statuses read directly."),
+         effect="None", gate=P, decision="OWNER-EXCLUDE",
+         reason="Removed by Ricky (Dec 5)."),
     dict(id="C10", refs="F04", topic="Nov 27 $4,000 memo", tag="No action needed",
          seen="My memo said washer/dryer and heat; you applied it to the door ($2,497.50) and the repair deposit ($1,502.50).",
          ask="Nothing. Your split works; the open total is the same either way.",
-         effect="None", gate=P, decision="INCLUDE",
-         reason="Memo and LLJ allocations are records; flagged only to show it was checked."),
+         effect="None", gate=P, decision="OWNER-EXCLUDE",
+         reason="Removed by Ricky (Dec 5): no outstanding question."),
     dict(id="C11", refs="F02", topic="Your Dec 4 summary vs the balance", tag="No action needed",
          seen="Bridged in the table at right: your $10,002.87 came before my Dec 4 Zelle; the rest of the difference is the $93 patio credit.",
          ask="Nothing.", effect="Shown in bridge", gate=P, decision="INCLUDE (as bridge table)",
@@ -158,10 +158,12 @@ for c in CANDIDATES:
     if c["decision"].startswith("INCLUDE"):
         assert ok, ("included item fails gate", c["id"])
     else:
-        assert c["decision"] in ("HOLD", "EXCLUDE")
+        assert c["decision"] in ("HOLD", "EXCLUDE", "OWNER-EXCLUDE")
         if c["decision"] == "EXCLUDE":
             assert not ok, c["id"]
-TABLE = [c for c in CANDIDATES if c["decision"] == "INCLUDE"]
+ORDER = ["C05", "C04", "C06", "C07"]
+TABLE = [next(c for c in CANDIDATES if c["id"] == k) for k in ORDER]
+assert {c["id"] for c in TABLE} == {c["id"] for c in CANDIDATES if c["decision"] == "INCLUDE"}
 
 
 # ---------------------------------------------------------------- arithmetic
@@ -208,7 +210,7 @@ for i, (label, v) in enumerate(BRIDGE):
     br.append(f'<tr><td>{label}</td><td class="num">{m(v) if i == 0 else "−" + m(-v)}</td></tr>')
 br.append(f'<tr class="tot"><td>Balance, same as the running total</td><td class="num">{m(run)}</td></tr>')
 
-TAGC = {"Please confirm": "t-conf", "Portal update": "t-port", "Correction from me": "t-corr", "Documents": "t-doc",
+TAGC = {"Please confirm": "t-conf", "Portal update": "t-port", "Correction from me": "t-corr", "Documents": "t-doc", "Please send": "t-conf",
         "Question": "t-q", "Records": "t-doc", "No action needed": "t-ok"}
 it = []
 n = 0
@@ -226,14 +228,14 @@ html = f"""<!DOCTYPE html>
 <style>
 @page {{ size: Letter; margin: 0.36in 0.42in; }}
 * {{ box-sizing: border-box; }}
-body {{ font-family: Inter, "Helvetica Neue", Arial, sans-serif; color: #1d2733; font-size: 8.3px; line-height: 1.3; margin: 0; }}
+body {{ font-family: Inter, "Helvetica Neue", Arial, sans-serif; color: #1d2733; font-size: 9.5px; line-height: 1.33; margin: 0; }}
 .kick {{ font-size: 7.6px; letter-spacing: .08em; text-transform: uppercase; color: #5a6574; }}
-h1 {{ font-size: 15px; margin: 1px 0 3px; color: #14324f; }}
-h2 {{ font-size: 10px; margin: 5px 0 3px; color: #14324f; }}
-p.lede {{ margin: 0 0 5px; font-size: 8.8px; }}
+h1 {{ font-size: 17px; margin: 1px 0 3px; color: #14324f; }}
+h2 {{ font-size: 11.5px; margin: 8px 0 3px; color: #14324f; }}
+p.lede {{ margin: 0 0 6px; font-size: 10px; }}
 table {{ width: 100%; border-collapse: collapse; }}
-th {{ background: #14324f; color: #fff; text-align: left; font-weight: 600; padding: 2.6px 4px; font-size: 7.8px; }}
-td {{ padding: 2.1px 4px; border-bottom: 1px solid #e1e6ec; vertical-align: top; }}
+th {{ background: #14324f; color: #fff; text-align: left; font-weight: 600; padding: 3.2px 5px; font-size: 8.8px; }}
+td {{ padding: 2.8px 5px; border-bottom: 1px solid #e1e6ec; vertical-align: top; }}
 .num {{ text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }}
 th.num {{ text-align: right; }}
 .bal {{ font-weight: 600; }}
@@ -241,18 +243,18 @@ th.num {{ text-align: right; }}
 tr.pay td {{ background: #f3f7f4; }}
 tr.credit td {{ background: #fff3d6; }}
 .cm {{ color: #36424f; }}
-tr.tot td {{ border-top: 2px solid #14324f; border-bottom: none; font-weight: 700; background: #eef2f6; font-size: 8.8px; }}
+tr.tot td {{ border-top: 2px solid #14324f; border-bottom: none; font-weight: 700; background: #eef2f6; font-size: 10px; }}
 .grid {{ display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; align-items: start; margin-top: 2px; }}
 .box {{ border: 1px solid #d5dce4; border-radius: 4px; padding: 5px 7px; background: #fafbfc; }}
 .box p {{ margin: 0 0 3px; }}
 td.n {{ width: 14px; color: #5a6574; font-weight: 700; }}
 td.eff {{ white-space: nowrap; color: #36424f; }}
-.tag {{ display: inline-block; margin-top: 2px; font-size: 6.8px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 0.5px 4px; border-radius: 6px; }}
+.tag {{ display: inline-block; margin-top: 2px; font-size: 7.6px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 0.5px 4px; border-radius: 6px; }}
 .t-conf {{ background: #fff0c2; color: #6b4e00; }} .t-port {{ background: #e3eefb; color: #1b4a80; }}
 .t-corr {{ background: #f1e6fb; color: #5a2d82; }} .t-doc {{ background: #e8f1ea; color: #22593a; }}
 .t-q {{ background: #fdeadf; color: #7a3a12; }} .t-ok {{ background: #eceff2; color: #44505c; }}
 td b + .tag {{ display: block; width: max-content; }}
-.foot {{ font-size: 7.2px; color: #5a6574; margin-top: 4px; }}
+.foot {{ font-size: 8.2px; color: #5a6574; margin-top: 4px; }}
 </style></head><body>
 <div class="kick">St. Joseph projects · LLJ Home Services · as of December 5, 2026</div>
 <h1>Projects, payments and the $700 credit, with what’s left to square up</h1>
@@ -279,7 +281,7 @@ td b + .tag {{ display: block; width: max-content; }}
 <tr><th></th><th style="width:17%">Topic</th><th style="width:40%">What I’m seeing</th><th style="width:29%">What would help</th><th>Balance effect</th></tr>
 {''.join(it)}
 </table>
-<p class="foot">Amounts are from your invoices and portal as of Dec 5 and my payment records. Nothing here questions the work itself; it’s just what I need to finish the paperwork. Thank you!</p>
+<p class="foot">Amounts are from your invoices and portal as of Dec 5 and my payment records. Nothing here questions the work itself; it’s just so I have a complete record. Thank you!</p>
 </body></html>
 """
 HTML_F.write_text(html)
@@ -342,7 +344,7 @@ cert.append(f"PASS  bridge from Tina's $10,002.87 ties to {m(b)}; patio $3,900 +
 # (f) gate
 inc = [c for c in CANDIDATES if c["decision"].startswith("INCLUDE")]
 cert.append(f"PASS  gate: {len(inc)} included (all pass G1–G5 + high confidence); "
-            f"{sum(c['decision']=='HOLD' for c in CANDIDATES)} held for Ricky; {sum(c['decision']=='EXCLUDE' for c in CANDIDATES)} excluded")
+            f"{sum(c['decision']=='OWNER-EXCLUDE' for c in CANDIDATES)} removed by Ricky; {sum(c['decision']=='EXCLUDE' for c in CANDIDATES)} excluded by the gate")
 
 # (g) one page
 subprocess.run(["node", str(HERE / "render_onepager.js")], check=True)
