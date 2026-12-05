@@ -5,7 +5,7 @@ PASS  no internal evidence labels, finding IDs or source tags
 PASS  privacy screen: no phone, email, account, card or transaction numbers
 PASS  running balance: charges $28,494.49 − payments/credit $25,840.22 = $2,654.27 = calc_results payable_net
 PASS  bridge from Tina's $10,002.87 ties to $2,654.27; patio $3,900 + $700 − $4,507 = ($93.00)
-PASS  gate: 12 included (all pass G1–G5 + high confidence); 1 held for Ricky; 8 excluded
+PASS  gate: 12 included (all pass G1–G5 + high confidence); 0 held for Ricky; 9 excluded
 PASS  rendered PDF is exactly 1 page (Letter)
 
 Gate criteria:
